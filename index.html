@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Labirinto do Terror</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="startScreen">
+      <div class="start-box">
+        <h1>LABIRINTO DO TERROR</h1>
+        <p>Escolha a dificuldade</p>
+        <div class="difficulty-buttons">
+          <button onclick="startGame('facil')">Fácil</button>
+          <button onclick="startGame('medio')">Médio</button>
+          <button onclick="startGame('dificil')">Difícil</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game" class="hidden">
+      <div id="hud">
+        <h1>LABIRINTO DO TERROR</h1>
+        <p>Etapa: <span id="stage">1</span>/15</p>
+        <p>Vidas: <span id="lives">3</span></p>
+        <p>Chaves: <span id="keys">0</span>/1</p>
+        <p id="message">Encontre a chave antes da saída.</p>
+      </div>
+
+      <canvas id="mazeCanvas"></canvas>
+
+      <div id="player"></div>
+      <div id="monster"></div>
+      <div id="exit"></div>
+      <div id="heal"></div>
+      <div id="key"></div>
+
+      <div id="controls">
+        <button onclick="movePlayer(0,-1)">↑</button>
+        <div class="row">
+          <button onclick="movePlayer(-1,0)">←</button>
+          <button onclick="movePlayer(1,0)">→</button>
+        </div>
+        <button onclick="movePlayer(0,1)">↓</button>
+      </div>
+    </div>
+
+    <div id="blackFade"></div>
+
+    <div id="jumpscare" class="hidden">
+      <div class="flash"></div>
+      <div class="scare-text">VOCÊ FOI ENCONTRADO</div>
+      <div class="scare-face">👁️</div>
+    </div>
+
+    <audio id="scareSound" preload="auto">
+      <source src="https://www.soundjay.com/horror/sounds/scream-01.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="ambientSound" preload="auto" loop>
+      <source src="https://www.soundjay.com/misc/sounds/clock-ticking-4.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="breathSound" preload="auto" loop>
+      <source src="https://www.soundjay.com/human/sounds/breathing-1.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
